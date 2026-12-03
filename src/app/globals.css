@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+/* HybridTrack design tokens. Components use semantic colors (bg-surface, text-muted…),
+   so light/dark mode only swaps these variables. */
+:root,
+[data-theme="light"] {
+  --bg: #f4f5f1;
+  --surface: #ffffff;
+  --surface-2: #eceee8;
+  --segment: #ffffff; /* selected option in a segmented control: raised above surface-2 */
+  --border: #dfe2da;
+  --text: #0f1311;
+  --muted: #5d655f;
+  --accent: #c3ef3f;
+  --accent-ink: #0f1311;
+  --accent-text: #3f6b00;
+  --run: #0e9bd8;
+  --pilates: #8a63f2;
+  --mobility: #d99100;
+  --rest: #8a938d;
+  --warn: #b86e00;
+  --warn-bg: #fff4dc;
+  --danger: #d33a3a;
+  --success: #3f8f1f;
+  /* Chart marks: validated with the dataviz palette checker against each surface. */
+  --chart-strength: #5f8f00;
+  --chart-run: #0e86c0;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #0a0c0b;
+  --surface: #141817;
+  --surface-2: #1c2220;
+  --segment: #343d39;
+  --border: #29302d;
+  --text: #f0f3ee;
+  --muted: #98a19b;
+  --accent: #c3ef3f;
+  --accent-ink: #0f1311;
+  --accent-text: #c3ef3f;
+  --run: #4cc9f0;
+  --pilates: #b59cff;
+  --mobility: #ffc857;
+  --rest: #6f7873;
+  --warn: #ffc15a;
+  --warn-bg: #2c2412;
+  --danger: #ff6b6b;
+  --success: #8bd65a;
+  --chart-strength: #7fa61c;
+  --chart-run: #2aa9dc;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-segment: var(--segment);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-text: var(--accent-text);
+  --color-run: var(--run);
+  --color-pilates: var(--pilates);
+  --color-mobility: var(--mobility);
+  --color-rest: var(--rest);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  /* "backwards", not "both": a retained transform would make the element the
+     containing block for position:fixed children (sheets, bottom bars). */
+  --animate-rise: rise 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  --animate-fade: fade 0.2s ease-out both;
+  --animate-sheet: sheet 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes sheet {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+
+html {
+  background: var(--bg);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  overscroll-behavior-y: none;
+}
+
+/* iOS zooms into inputs smaller than 16px; keep form text at 16px. */
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
